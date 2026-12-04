@@ -1,0 +1,13 @@
+<testsuite name="contracts" tests="3" failures="2">
+  <testcase name="minor_rename" classname="contract_gate">
+    <system-out>BREAKING_REQUIRES_MAJOR / SKIPPED</system-out>
+    <failure message="BREAKING_REQUIRES_MAJOR">BREAKING_REQUIRES_MAJOR</failure>
+  </testcase>
+  <testcase name="major_unapproved" classname="contract_gate">
+    <system-out>MISSING_CONSUMER_APPROVAL / SKIPPED</system-out>
+    <failure message="MISSING_CONSUMER_APPROVAL">MISSING_CONSUMER_APPROVAL</failure>
+  </testcase>
+  <testcase name="major_approved" classname="contract_gate">
+    <system-out>MIGRATION_VERIFIED / PASS</system-out>
+  </testcase>
+</testsuite>

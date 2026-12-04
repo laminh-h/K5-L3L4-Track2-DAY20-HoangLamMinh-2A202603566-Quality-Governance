@@ -1,0 +1,46 @@
+
+# Báo cáo công bố orders
+
+Trả lời năm câu R7 bằng kết quả của chính lần chạy đã nộp. Mỗi câu 3–6 câu văn, toàn báo cáo tối đa 2 trang. Nêu số đo hoặc ID, đường dẫn và cơ chế tạo kết quả.
+
+Giữ các tiêu đề và viết câu trả lời ngay dưới dòng nguồn số liệu.
+
+## R1 · Chất lượng và đối soát
+
+Trên dữ liệu tích hợp, từng chiều có bao nhiêu đơn vị lỗi và action nào được áp dụng? Rule nào dùng `WARN` thay cho `HOLD`, và điều gì xảy ra nếu đổi mức? Vì sao Gold so theo nhóm? Dẫn chênh lệch O-1042.
+
+Nguồn số liệu: `results/quality.json` (khóa `integration`), `results/integration.json`, `results/gate.json` (`hold.order_diffs`).
+
+Khi chạy trên lô tích hợp (`results/quality.json`, khóa `integration`), tôi thu được: Q01 accuracy lỗi 32/4.054 khóa `order_id/source_seq` (FAIL → `HOLD`), Q02 consistency lỗi 8/2.000 đơn tại cutoff (`HOLD`), Q03 completeness 9/4.252 lần nhận và Q04 validity 27/4.252 (đều là `QUARANTINE`), Q05 uniqueness 162/4.090 khóa bị nhận lặp (`WARN`), còn Q06 timeliness có 60/4.252 nhưng tỷ lệ đạt 98,6 % ≥ 95 % nên `PASS`; vì `decide_action` chọn mức nặng nhất nên `intake_action = HOLD`. Tôi để Q05 và Q06 ở mức `WARN` vì nhận lặp (at-least-once, 150 replay) và nhận trễ là hành vi bình thường của CDC, đã có dedup và đối soát xử lý ở các bước sau; nếu nâng lên `HOLD` thì lô nào có replay cũng bị chặn dù Silver đã khử trùng đúng, ngược lại nếu hạ Q01/Q02 xuống `WARN` thì số tiền lệch ledger sẽ lọt vào Gold. Sau khi cách ly 107 lần nhận theo `(rule_id, run_id)` (`results/integration.json`: 10 Bronze, 24 xung đột, 20 Q01, 17 Q02, 9 Q03, 27 Q04), tôi so hai cách xử lý: `naive_decision` ra `HOLD`, còn bản Silver ra `PUBLISH` với 1.630 hàng, 42 nhóm, 358.429.000 VND. Tôi cho Gold so theo nhóm `(cutoff_utc, order_date_utc, region, currency)` vì dashboard đọc đúng grain này, và so tổng toàn lô có thể che mất lệch: chuyển 1 VND từ nhóm này sang nhóm khác thì tổng vẫn vậy nhưng cả hai nhóm đều sai. Ở ca hold (`results/gate.json`, `hold`), nhóm NORTH có Silver 2 hàng/460.000 VND nhưng ứng viên 3 hàng/700.000 VND; `order_diffs` cho thấy O-1042 có `silver_vnd = 240000` và `candidate_vnd = 480000` do lần nhận replay bị cộng hai lần, nên con trỏ vẫn giữ `gold-prev`.
+
+## R2 · Nguồn đối chứng
+
+Chỉ ra một đơn cụ thể bị Q01 bắt nhưng qua Q04. Vì sao validity chưa đủ để bảo đảm accuracy và hệ thật cần nguồn đối chứng gì?
+
+Nguồn số liệu: `results/quarantine.jsonl` (dòng `rule_id` = `Q01`), `data/integration/order_events.jsonl` (đọc dòng theo `raw_ref`), `data/integration/payments_ledger.csv`.
+
+Tôi lấy ví dụ từ `results/quarantine.jsonl`, dòng có `rule_id = Q01`, `code = ACCURACY_MISMATCH`, `ingest_id = orders:0:816`, `raw_ref = order_events.jsonl#L817`. Mở dòng 817 thì đó là đơn O-00141 với `source_seq = 2`, `status = paid`, `amount_vnd = 261500` là số nguyên không âm, nên đơn này qua Q04 (đúng kiểu, đúng miền, trạng thái hợp lệ). Tuy vậy `payments_ledger.csv` ghi O-00141/2 là 261.000 VND, tức lệch 500 VND, và Q01 bắt được khi tôi nối với ledger theo `(order_id, source_seq)` bằng `IS DISTINCT FROM`. Theo tôi, validity chỉ kiểm giá trị có thể đúng (kiểu, miền, dấu), còn accuracy cần một nguồn độc lập xác nhận giá trị nào là đúng; một con số hợp lệ về hình thức vẫn có thể sai so với thực tế. Với hệ thật, tôi cần sổ cái thanh toán hoặc sao kê từ cổng thanh toán/ngân hàng (nơi ghi nhận tiền thực thu) để đối chiếu số tiền, và snapshot trạng thái từ hệ OMS đúng tại cutoff cho Q02; cả hai phải do một hệ thống khác với producer sinh ra.
+
+## R3 · Hợp đồng và RACI
+
+Giải thích ba kết quả bằng reason trong JUnit. Đề xuất version, thời gian giữ song song hai cột và người duyệt khi đổi `status` sang `order_status`. Ghi một dòng RACI từ ownership, có đúng một A. Nếu làm S2, đối chiếu với datacontract-cli.
+
+Nguồn số liệu: `results/ci/results.xml`, `results/ci/summary.json`, `contracts/ownership.yaml`.
+
+Trong `results/ci/results.xml` có 3 testcase, 2 failure. Ca `minor_rename` bị `BREAKING_REQUIRES_MAJOR` vì phép đổi tên được ghi thành hai thay đổi BREAKING (`status` REMOVE, `order_status` ADD bắt buộc) trong khi version chỉ tăng 1.4.0 → 1.5.0; ca `major_unapproved` đã lên 2.0.0 nhưng registry `approvals.empty.json` không có phê duyệt nào khớp `to_version` và SHA-256 của candidate nên bị `MISSING_CONSUMER_APPROVAL`; cả hai đều có `fixture_check = SKIPPED` vì bị chặn trước bước fixture. Ca `major_approved` có đủ ba consumer bắt buộc duyệt đúng digest, migration `status → order_status` khớp alias và miền, `orders_v2.jsonl` qua schema, nên ra `PASS / MIGRATION_VERIFIED` với `fixture_check = PASS`. Tôi đề xuất đích là 2.0.0, nhưng trước đó phát hành 1.5.0 chỉ thêm `order_status` dạng optional (minor) và giữ song song hai cột ít nhất hai chu kỳ phát hành, ví dụ 30 ngày, để `revenue_dashboard`, `cancel_training_set` và `orders_agent` chuyển xong rồi mới bỏ `status` ở 2.0.0; vì ba consumer này có `approval_required: true` nên cả ba phải cùng duyệt. Dòng RACI tôi rút từ `contracts/ownership.yaml` cho việc đổi cột `status` là: A: `orders_owner`; R: `orders_steward`, `platform_custodian`; C: `privacy_officer` và ba consumer — có đúng một A. Với S2, `results/stretch/dcc_parity.json` cho thấy datacontract-cli 1.2.12 trả `breaking` = 1 và `ci` = 0 ở cả ba ca, nghĩa là công cụ nhận ra thay đổi phá tương thích và dữ liệu khớp schema nhưng không biết registry phê duyệt, nên không phân biệt được `major_unapproved` với `major_approved`; vì vậy tôi vẫn để cổng core là nơi ra quyết định.
+
+## R4 · Lineage và độ phủ
+
+Nêu run ID thật của `normalize_orders` và đường tới `serving.orders_agent/order_status`. Coverage 2/3 cho phép kết luận gì về view và cần sự kiện nào để xác nhận?
+
+Nguồn số liệu: `results/lineage/deck/events.jsonl`, `results/lineage/deck/impact.json`, `results/lineage/full/impact.json`.
+
+Trong `results/lineage/deck/events.jsonl`, job `normalize_orders` có runId `7924f02e-8cad-5692-bb04-7b3993fccb16` với START rồi COMPLETE; ID này cũng nằm ở cột `_ol_run_id` của các hàng Silver trong `results/gate.json`, nên từ mỗi hàng tôi truy ngược được về đúng run đã sinh ra nó. Đường dẫn tới view là `source.orders/status → bronze.order_events/after.status → silver.orders/status → serving.orders_agent/order_status`. Ở ca deck tôi chỉ quan sát được 2/3 cạnh kỳ vọng (thiếu cạnh `source.orders → bronze` do không có sự kiện của job `ingest_orders`), nên `impact.json` ghi `POSSIBLE_IMPACT` khi đi từ `source.orders/status` và `CONFIRMED_IMPACT` khi đi từ `bronze.order_events/after.status`, vì hai cạnh phía sau đều đã được quan sát. Như vậy với ca deck, tôi chỉ kết luận được view chắc chắn phụ thuộc Bronze, còn việc phụ thuộc vào nguồn mới là giả định dựa trên cạnh kỳ vọng. Để xác nhận, cần cặp RunEvent START và COMPLETE của `ingest_orders` có facet `columnLineage` `status → after.status`; ở ca full tôi thêm đúng hai sự kiện này (8 sự kiện) và `results/lineage/full/impact.json` lên `3/3`, mọi tác động đều thành `CONFIRMED_IMPACT`.
+
+## R5 · Quyền đọc và lưu giữ
+
+Đối chiếu một allow và một deny theo request ID. Nêu một ca detector báo nhầm hoặc bỏ sót, hoặc ghi rõ kết quả quan sát nếu không có lỗi. Nhãn hợp đồng bảo vệ gì khi detector bỏ sót? Dựa trên Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP, trường nào cần bảo vệ, view đáp ứng đến đâu và đề xuất giữ quarantine bao lâu? Dẫn điều khoản theo [LEGAL_NOTES](../docs/LEGAL_NOTES.md).
+
+Nguồn số liệu: `results/audit.jsonl`, `results/access.json`, `results/pii.json` (`errors`), `docs/LEGAL_NOTES.md`.
+
+Tôi đối chiếu hai request của `agent_north`: `req-01` đọc `orders_agent` vùng NORTH được `ALLOW / ALLOW_REGION`, `results/access.json` ghi 1 lượt SQL và trả 1 hàng O-1042 với `masked_email = n***@orders.invalid`, số điện thoại trong ghi chú đã được thay bằng `[PHONE]`; còn `req-03` xin vùng SOUTH nên bị `DENY / REGION_DENIED`, 0 lượt SQL, `row_count = 0`, vì vùng được bind vào SQL lấy từ registry chứ không lấy từ request. Trên 120 câu công khai, `results/pii.json` cho 78 TP, 0 FP, 0 FN (precision = recall = 1,0, `errors` rỗng), nên tôi không quan sát thấy báo nhầm hay bỏ sót; tuy vậy detector chỉ biết ba mẫu (email, điện thoại VN, CCCD), nên họ tên hay địa chỉ trong ghi chú vẫn có thể lọt. Vì thế tôi coi nhãn trong `contracts/customers.odcs.yaml` (`full_name`, `email`, `phone`, `national_id` là `restricted`) là lớp bảo vệ chính: view chỉ chiếu các cột được cấp nên cột restricted không bị lộ dù detector có nhận ra giá trị hay không, và agent không được đọc bảng gốc (`req-05` bị `RESOURCE_DENIED`). Theo Nghị định 356/2025/NĐ-CP Điều 3 khoản 1, 7 và 11, các trường cần bảo vệ là họ tên, số điện thoại, số định danh và thông tin liên kết được với người cụ thể (email, `customer_id`); view của tôi đáp ứng nguyên tắc đúng mục đích, phạm vi trong Luật 91/2025/QH15 Điều 3 khoản 2–4 nhờ lọc vùng, che email và thay span PII, nhưng email đã che và mã đơn vẫn có thể hỗ trợ liên kết nên chưa đạt mức khử nhận dạng theo Điều 2 khoản 11. Tôi đề xuất giữ quarantine 30 ngày theo đề xuất vận hành trong LEGAL_NOTES, đủ cho đối soát và phát lại, và xóa sớm hơn khi đã xong mục đích (Luật 91 Điều 14 khoản 1, 3); trường hợp phải lưu lâu hơn (ví dụ hồ sơ vi phạm tối thiểu 5 năm theo Nghị định 356 Điều 29 khoản 1) thì cần pháp chế xác nhận và ghi rõ người phê duyệt.

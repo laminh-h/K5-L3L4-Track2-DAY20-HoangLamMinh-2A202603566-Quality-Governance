@@ -35,14 +35,7 @@ jobs:
       - name: Run gate with base registry
         working-directory: base
         run: |
-          # TODO CP3: invoke the trusted CLI with base metadata and head inputs.
-          # CLI: the `ci` subcommand of run.py in .venv (see `python run.py ci --help`).
-          # From base (relative to base/): --base contracts/orders.odcs.yaml,
-          #   --approvals contracts/approvals.json, --ownership contracts/ownership.yaml, --out results/ci
-          # From head: --proposed ../head/contracts/orders.odcs.yaml,
-          #   --migration ../head/tests/fixtures/cp3/status_migration.json,
-          #   --rows ../head/tests/fixtures/cp3/orders_v2.jsonl
-          exit 1
+          .venv/bin/python run.py ci             --base contracts/orders.odcs.yaml             --approvals contracts/approvals.json             --ownership contracts/ownership.yaml             --out results/ci             --proposed ../head/contracts/orders.odcs.yaml             --migration ../head/tests/fixtures/cp3/status_migration.json             --rows ../head/tests/fixtures/cp3/orders_v2.jsonl
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

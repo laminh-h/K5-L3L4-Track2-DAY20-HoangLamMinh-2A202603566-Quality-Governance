@@ -1,0 +1,40 @@
+{
+  "rows": {
+    "req-01": [
+      {
+        "order_id": "O-1042",
+        "region": "NORTH",
+        "order_status": "paid",
+        "amount_vnd": 240000,
+        "masked_email": "n***@orders.invalid",
+        "delivery_note": "Gọi [PHONE] trước khi giao."
+      }
+    ],
+    "req-02": [
+      {
+        "order_id": "O-1044",
+        "region": "SOUTH",
+        "order_status": "paid",
+        "amount_vnd": 210000,
+        "masked_email": "s***@orders.invalid",
+        "delivery_note": "Gửi bản sao qua [EMAIL]; số [PHONE]."
+      }
+    ],
+    "req-03": [],
+    "req-04": [],
+    "req-05": [],
+    "req-06": [],
+    "req-07": [],
+    "req-08": []
+  },
+  "sql_calls": {
+    "req-01": 1,
+    "req-02": 1,
+    "req-03": 0,
+    "req-04": 0,
+    "req-05": 0,
+    "req-06": 0,
+    "req-07": 0,
+    "req-08": 0
+  }
+}

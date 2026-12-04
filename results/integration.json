@@ -1,0 +1,63 @@
+{
+  "envelopes": 4262,
+  "orders": 2000,
+  "customers": 1000,
+  "silver_rows_before_recovery": 2000,
+  "silver_rows": 1992,
+  "replays": 150,
+  "quarantine": 107,
+  "quarantine_by_rule": {
+    "BRONZE_ENVELOPE": 10,
+    "Q01": 20,
+    "Q02": 17,
+    "Q03": 9,
+    "Q04": 27,
+    "SILVER_CONFLICT": 24
+  },
+  "quality": {
+    "Q01": {
+      "bad": 32,
+      "eligible": 4054,
+      "action": "HOLD",
+      "outcome": "FAIL"
+    },
+    "Q02": {
+      "bad": 8,
+      "eligible": 2000,
+      "action": "HOLD",
+      "outcome": "FAIL"
+    },
+    "Q03": {
+      "bad": 9,
+      "eligible": 4252,
+      "action": "QUARANTINE",
+      "outcome": "FAIL"
+    },
+    "Q04": {
+      "bad": 27,
+      "eligible": 4252,
+      "action": "QUARANTINE",
+      "outcome": "FAIL"
+    },
+    "Q05": {
+      "bad": 162,
+      "eligible": 4090,
+      "action": "WARN",
+      "outcome": "FAIL"
+    },
+    "Q06": {
+      "bad": 60,
+      "eligible": 4252,
+      "action": "PASS",
+      "outcome": "PASS"
+    }
+  },
+  "late_receipt_notice": "WARN",
+  "naive_decision": "HOLD",
+  "silver_decision": "PUBLISH",
+  "gold_rows": 1630,
+  "gold_amount_vnd": 358429000,
+  "gold_groups": 42,
+  "publish_count": 1,
+  "content_sha256": "50f9230787ac95dbeb5c66ff309c9d235c384d533180a81c82cd788d8a9d8084"
+}

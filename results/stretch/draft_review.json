@@ -1,0 +1,8 @@
+{
+  "issues": [
+    "PHONE_CLASSIFICATION",
+    "AMOUNT_REQUIRED",
+    "STATUS_ENUM",
+    "PRIMARY_KEY"
+  ]
+}

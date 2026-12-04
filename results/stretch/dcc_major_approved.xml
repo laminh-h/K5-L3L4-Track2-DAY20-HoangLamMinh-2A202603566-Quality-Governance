@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<testsuite id="74e4abce-8717-41e8-acfc-6052100b39e2" name="orders" tests="17" errors="0" failures="0" skipped="0" timestamp="2026-12-04T15:37:33.419888" time="1.506299">
+  <properties>
+    <property name="dataContractId" value="orders"/>
+    <property name="dataContractVersion" value="2.0.0"/>
+    <property name="server" value="lab"/>
+  </properties>
+  <testcase classname="orders.order_id" name="orders__order_id__field_is_present"/>
+  <testcase classname="orders.order_id" name="orders__order_id__field_type"/>
+  <testcase classname="orders.order_id" name="orders__order_id__field_required"/>
+  <testcase classname="orders.order_id" name="orders__order_id__field_primary_key_unique"/>
+  <testcase classname="orders.customer_id" name="orders__customer_id__field_is_present"/>
+  <testcase classname="orders.customer_id" name="orders__customer_id__field_type"/>
+  <testcase classname="orders.customer_id" name="orders__customer_id__field_required"/>
+  <testcase classname="orders.order_status" name="orders__order_status__field_is_present"/>
+  <testcase classname="orders.order_status" name="orders__order_status__field_type"/>
+  <testcase classname="orders.order_status" name="orders__order_status__field_required"/>
+  <testcase classname="orders.order_status" name="orders__order_status__field_enum"/>
+  <testcase classname="orders.amount_vnd" name="orders__amount_vnd__field_is_present"/>
+  <testcase classname="orders.amount_vnd" name="orders__amount_vnd__field_type"/>
+  <testcase classname="orders.amount_vnd" name="orders__amount_vnd__field_required"/>
+  <testcase classname="orders.currency" name="orders__currency__field_is_present"/>
+  <testcase classname="orders.currency" name="orders__currency__field_type"/>
+  <testcase classname="orders.currency" name="orders__currency__field_required"/>
+  <system-out>2026-12-04 15:37:33.419888+00:00 INFO: Testing data contract
+2026-12-04 15:37:33.419888+00:00 INFO: Data Contract CLI 1.2.12 running as CLI locally
+2026-12-04 15:37:33.435895+00:00 INFO: Running tests for data contract orders with server lab
+2026-12-04 15:37:33.435895+00:00 INFO: Running checks with ibis
+2026-12-04 15:37:33.676419+00:00 INFO: Connecting to the duckdb database at C:/Users/lenovo/AppData/Local/Temp/tmpy55k4zp1/lab.duckdb
+</system-out>
+</testsuite>

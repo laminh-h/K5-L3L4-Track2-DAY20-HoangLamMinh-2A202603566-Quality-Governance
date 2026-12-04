@@ -3,6 +3,7 @@ import os
 import sys
 from pathlib import Path
 from urllib.parse import quote, urlsplit
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 import json
 
@@ -21,7 +22,37 @@ def replay(events, url, out):
 
     Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch7 s75–s82.
     """
-    raise NotImplementedError("TODO S4: replay")
+    host = urlsplit(url).hostname
+    if host not in {"127.0.0.1", "localhost", "::1", "api"}:
+        raise ValueError("Chỉ phát lại vào Marquez cục bộ của lab")
+    records = read_jsonl(events)
+    for event in records:  # kiểm hết trước khi gửi để không ghi nửa chừng
+        validate(event)
+    codes, runs = [], []
+    for event in records:
+        request = Request(url, data=canonical(event).encode("utf-8"), method="POST",
+                          headers={"Content-Type": "application/json"})
+        try:
+            with urlopen(request, timeout=30) as response:
+                status = response.status
+        except HTTPError as error:
+            raise RuntimeError(f"Marquez trả HTTP {error.code} cho run {event['run']['runId']}") from error
+        if status not in (200, 201):
+            raise RuntimeError(f"Mã HTTP ngoài dự kiến: {status}")
+        codes.append(status)
+        runs.append({"job": event["job"]["name"], "runId": event["run"]["runId"],
+                     "eventType": event["eventType"], "http": status})
+
+    base = url.split("/api/v1/", 1)[0]
+    with urlopen(f"{base}/api/v1/namespaces/{quote(NAMESPACE, safe='')}/jobs", timeout=30) as response:
+        jobs = json.load(response).get("jobs", [])
+    write_json(out, {
+        "events": runs,
+        "jobs": sorted(({"name": job.get("name"),
+                         "latestRunId": (job.get("latestRun") or {}).get("id")} for job in jobs),
+                       key=lambda job: job["name"] or ""),
+    })
+    return codes
 
 
 if __name__ == "__main__":

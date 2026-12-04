@@ -1,0 +1,173 @@
+{
+  "minor_rename": {
+    "decision": "BLOCK",
+    "reason": "BREAKING_REQUIRES_MAJOR",
+    "fixture_check": "SKIPPED",
+    "changes": [
+      {
+        "field": "status",
+        "kind": "REMOVE",
+        "classification": "BREAKING",
+        "before": {
+          "name": "status",
+          "logicalType": "string",
+          "required": true,
+          "enum": [
+            {
+              "value": "pending"
+            },
+            {
+              "value": "paid"
+            },
+            {
+              "value": "cancelled"
+            },
+            {
+              "value": "refunded"
+            }
+          ]
+        },
+        "after": null
+      },
+      {
+        "field": "order_status",
+        "kind": "ADD",
+        "classification": "BREAKING",
+        "before": null,
+        "after": {
+          "name": "order_status",
+          "logicalType": "string",
+          "required": true,
+          "enum": [
+            {
+              "value": "pending"
+            },
+            {
+              "value": "paid"
+            },
+            {
+              "value": "cancelled"
+            },
+            {
+              "value": "refunded"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "major_unapproved": {
+    "decision": "BLOCK",
+    "reason": "MISSING_CONSUMER_APPROVAL",
+    "fixture_check": "SKIPPED",
+    "changes": [
+      {
+        "field": "status",
+        "kind": "REMOVE",
+        "classification": "BREAKING",
+        "before": {
+          "name": "status",
+          "logicalType": "string",
+          "required": true,
+          "enum": [
+            {
+              "value": "pending"
+            },
+            {
+              "value": "paid"
+            },
+            {
+              "value": "cancelled"
+            },
+            {
+              "value": "refunded"
+            }
+          ]
+        },
+        "after": null
+      },
+      {
+        "field": "order_status",
+        "kind": "ADD",
+        "classification": "BREAKING",
+        "before": null,
+        "after": {
+          "name": "order_status",
+          "logicalType": "string",
+          "required": true,
+          "enum": [
+            {
+              "value": "pending"
+            },
+            {
+              "value": "paid"
+            },
+            {
+              "value": "cancelled"
+            },
+            {
+              "value": "refunded"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "major_approved": {
+    "decision": "PASS",
+    "reason": "MIGRATION_VERIFIED",
+    "fixture_check": "PASS",
+    "changes": [
+      {
+        "field": "status",
+        "kind": "REMOVE",
+        "classification": "BREAKING",
+        "before": {
+          "name": "status",
+          "logicalType": "string",
+          "required": true,
+          "enum": [
+            {
+              "value": "pending"
+            },
+            {
+              "value": "paid"
+            },
+            {
+              "value": "cancelled"
+            },
+            {
+              "value": "refunded"
+            }
+          ]
+        },
+        "after": null
+      },
+      {
+        "field": "order_status",
+        "kind": "ADD",
+        "classification": "BREAKING",
+        "before": null,
+        "after": {
+          "name": "order_status",
+          "logicalType": "string",
+          "required": true,
+          "enum": [
+            {
+              "value": "pending"
+            },
+            {
+              "value": "paid"
+            },
+            {
+              "value": "cancelled"
+            },
+            {
+              "value": "refunded"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

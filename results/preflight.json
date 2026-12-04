@@ -1,0 +1,12 @@
+{
+  "status": "OK",
+  "python": "3.13.1",
+  "versions": {
+    "duckdb": "2.0.1",
+    "PyYAML": "6.0.3",
+    "jsonschema": "4.26.0",
+    "pytest": "8.4.2",
+    "pytest-timeout": "2.4.0"
+  },
+  "errors": []
+}

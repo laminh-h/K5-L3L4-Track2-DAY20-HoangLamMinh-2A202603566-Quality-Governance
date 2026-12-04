@@ -7,10 +7,10 @@ schema:
   - name: customers
     logicalType: object
     properties:
-      - {name: customer_id, logicalType: string, required: true, primaryKey: true} # TODO CP5: add classification
-      - {name: full_name, logicalType: string} # TODO CP5: add classification
-      - {name: email, logicalType: string} # TODO CP5: add classification
-      - {name: phone, logicalType: string} # TODO CP5: add classification
-      - {name: national_id, logicalType: string} # TODO CP5: add classification
-      - {name: region, logicalType: string} # TODO CP5: add classification
-      - {name: segment, logicalType: string} # TODO CP5: add classification
+      - {name: customer_id, logicalType: string, required: true, primaryKey: true, classification: internal}
+      - {name: full_name, logicalType: string, classification: restricted}
+      - {name: email, logicalType: string, classification: restricted}
+      - {name: phone, logicalType: string, classification: restricted}
+      - {name: national_id, logicalType: string, classification: restricted}
+      - {name: region, logicalType: string, classification: public}
+      - {name: segment, logicalType: string, classification: internal}

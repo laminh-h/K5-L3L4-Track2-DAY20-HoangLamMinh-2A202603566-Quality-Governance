@@ -1,0 +1,92 @@
+{
+  "coverage": "2/3",
+  "from_source": {
+    "bronze.order_events/after.status": "POSSIBLE_IMPACT",
+    "serving.orders_agent/order_status": "POSSIBLE_IMPACT",
+    "silver.orders/status": "POSSIBLE_IMPACT",
+    "orders_agent": "POSSIBLE_IMPACT"
+  },
+  "from_bronze": {
+    "serving.orders_agent/order_status": "CONFIRMED_IMPACT",
+    "silver.orders/status": "CONFIRMED_IMPACT"
+  },
+  "paths": {
+    "bronze.order_events/after.status": [
+      {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "source.orders",
+        "field": "status"
+      },
+      {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "bronze.order_events",
+        "field": "after.status"
+      }
+    ],
+    "serving.orders_agent/order_status": [
+      {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "source.orders",
+        "field": "status"
+      },
+      {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "bronze.order_events",
+        "field": "after.status"
+      },
+      {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "silver.orders",
+        "field": "status"
+      },
+      {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "serving.orders_agent",
+        "field": "order_status"
+      }
+    ],
+    "silver.orders/status": [
+      {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "source.orders",
+        "field": "status"
+      },
+      {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "bronze.order_events",
+        "field": "after.status"
+      },
+      {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "silver.orders",
+        "field": "status"
+      }
+    ]
+  },
+  "observed_edges": [
+    {
+      "source": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "bronze.order_events",
+        "field": "after.status"
+      },
+      "target": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "silver.orders",
+        "field": "status"
+      }
+    },
+    {
+      "source": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "silver.orders",
+        "field": "status"
+      },
+      "target": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "serving.orders_agent",
+        "field": "order_status"
+      }
+    }
+  ]
+}

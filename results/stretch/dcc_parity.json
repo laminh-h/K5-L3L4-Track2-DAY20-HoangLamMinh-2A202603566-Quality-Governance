@@ -1,0 +1,35 @@
+{
+  "cases": [
+    {
+      "case": "minor_rename",
+      "candidate": "minor_rename",
+      "core": "BLOCK",
+      "core_reason": "BREAKING_REQUIRES_MAJOR",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit": "dcc_minor_rename.xml",
+      "agrees_with_core": false
+    },
+    {
+      "case": "major_unapproved",
+      "candidate": "major",
+      "core": "BLOCK",
+      "core_reason": "MISSING_CONSUMER_APPROVAL",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit": "dcc_major_unapproved.xml",
+      "agrees_with_core": false
+    },
+    {
+      "case": "major_approved",
+      "candidate": "major",
+      "core": "PASS",
+      "core_reason": "MIGRATION_VERIFIED",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit": "dcc_major_approved.xml",
+      "agrees_with_core": true
+    }
+  ],
+  "explanation": "datacontract-cli so cấu trúc hai hợp đồng (breaking) và kiểm dữ liệu trên server theo schema (ci). Nó không biết registry phê duyệt, ownership hay migration của lab. Vì vậy major_unapproved và major_approved dùng cùng tệp candidate nên DCC cho cùng kết quả, còn cổng core tách hai ca bằng phê duyệt gắn SHA-256 của candidate. minor_rename cũng qua ci vì dữ liệu khớp schema mới; core chặn vì đổi tên là breaking mà version chỉ tăng minor. Mã thoát của breaking phản ánh mức thay đổi theo quy tắc riêng của DCC, không phải quyết định phát hành. DCC là bằng chứng bổ sung, không thay cổng core."
+}

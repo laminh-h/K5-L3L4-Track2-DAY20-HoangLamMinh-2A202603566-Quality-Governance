@@ -1,0 +1,13 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: orders_draft
+version: 1.0.0
+schema:
+  - name: orders
+    properties:
+      - {name: order_id, logicalType: string, required: true}
+      - {name: customer_id, logicalType: string, required: true, primaryKey: true}
+      - {name: amount_vnd, logicalType: integer}
+      - {name: currency, logicalType: string, required: true}
+      - {name: status, logicalType: string, required: true, enum: [{value: pending}, {value: paid}, {value: cancelled}]}
+      - {name: phone, logicalType: string, classification: internal}

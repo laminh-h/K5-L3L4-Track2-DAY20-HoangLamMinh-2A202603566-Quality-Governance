@@ -1,0 +1,660 @@
+{
+  "lab": "t2d20",
+  "version": "1.0.0",
+  "commit": "4e31a958edbf33cd21d037dbf13b4f576da21a24",
+  "mode": "public",
+  "llm_mode": "mock",
+  "checks": [
+    {
+      "id": "R1.q01",
+      "rubric_row": "R1",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/quality.json"
+    },
+    {
+      "id": "R1.q02",
+      "rubric_row": "R1",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/quality.json"
+    },
+    {
+      "id": "R1.q03",
+      "rubric_row": "R1",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/quality.json"
+    },
+    {
+      "id": "R1.q04",
+      "rubric_row": "R1",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/quality.json"
+    },
+    {
+      "id": "R1.q05",
+      "rubric_row": "R1",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/quality.json"
+    },
+    {
+      "id": "R1.q06",
+      "rubric_row": "R1",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 2,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 2
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/quality.json"
+    },
+    {
+      "id": "R1.actions",
+      "rubric_row": "R1",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 2,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 2
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/quality.json"
+    },
+    {
+      "id": "R2.bronze",
+      "rubric_row": "R2",
+      "status": "pass",
+      "points": 4.0,
+      "max_points": 4,
+      "measured": {
+        "pass": 3,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 3
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/gate.json"
+    },
+    {
+      "id": "R2.replay",
+      "rubric_row": "R2",
+      "status": "pass",
+      "points": 3.0,
+      "max_points": 3,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/gate.json"
+    },
+    {
+      "id": "R2.conflict",
+      "rubric_row": "R2",
+      "status": "pass",
+      "points": 4.0,
+      "max_points": 4,
+      "measured": {
+        "pass": 3,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 3
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/gate.json"
+    },
+    {
+      "id": "R2.groups",
+      "rubric_row": "R2",
+      "status": "pass",
+      "points": 4.0,
+      "max_points": 4,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/gate.json"
+    },
+    {
+      "id": "R2.pointer",
+      "rubric_row": "R2",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 2,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 2
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/gate.json"
+    },
+    {
+      "id": "R2.publish",
+      "rubric_row": "R2",
+      "status": "pass",
+      "points": 1.0,
+      "max_points": 1,
+      "measured": {
+        "pass": 2,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 2
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/gate.json"
+    },
+    {
+      "id": "R2.integration",
+      "rubric_row": "R2",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 2,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 2
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/integration.json"
+    },
+    {
+      "id": "R3.classify",
+      "rubric_row": "R3",
+      "status": "pass",
+      "points": 7.0,
+      "max_points": 7,
+      "measured": {
+        "pass": 10,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 10
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/ci/summary.json"
+    },
+    {
+      "id": "R3.minor",
+      "rubric_row": "R3",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/ci/summary.json"
+    },
+    {
+      "id": "R3.approvals",
+      "rubric_row": "R3",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/ci/summary.json"
+    },
+    {
+      "id": "R3.fixture",
+      "rubric_row": "R3",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 2,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 2
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/ci/summary.json"
+    },
+    {
+      "id": "R3.junit",
+      "rubric_row": "R3",
+      "status": "pass",
+      "points": 3.0,
+      "max_points": 3,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/ci/results.xml"
+    },
+    {
+      "id": "R3.workflow",
+      "rubric_row": "R3",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/ci/results.xml"
+    },
+    {
+      "id": "R4.events",
+      "rubric_row": "R4",
+      "status": "pass",
+      "points": 3.0,
+      "max_points": 3,
+      "measured": {
+        "pass": 2,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 2
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/lineage/full/events.jsonl"
+    },
+    {
+      "id": "R4.run_id",
+      "rubric_row": "R4",
+      "status": "pass",
+      "points": 1.0,
+      "max_points": 1,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/lineage/deck/silver.jsonl"
+    },
+    {
+      "id": "R4.version",
+      "rubric_row": "R4",
+      "status": "pass",
+      "points": 1.0,
+      "max_points": 1,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/lineage/deck/events.jsonl"
+    },
+    {
+      "id": "R4.hold",
+      "rubric_row": "R4",
+      "status": "pass",
+      "points": 1.0,
+      "max_points": 1,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/lineage/hold/events.jsonl"
+    },
+    {
+      "id": "R4.paths",
+      "rubric_row": "R4",
+      "status": "pass",
+      "points": 3.0,
+      "max_points": 3,
+      "measured": {
+        "pass": 2,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 2
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/lineage/deck/impact.json"
+    },
+    {
+      "id": "R4.coverage",
+      "rubric_row": "R4",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/lineage/full/impact.json"
+    },
+    {
+      "id": "R4.levels",
+      "rubric_row": "R4",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 2,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 2
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/lineage/full/impact.json"
+    },
+    {
+      "id": "R5.values",
+      "rubric_row": "R5",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/pii.json"
+    },
+    {
+      "id": "R5.spans",
+      "rubric_row": "R5",
+      "status": "pass",
+      "points": 3.0,
+      "max_points": 3,
+      "measured": {
+        "pass": 2,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 2
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/pii.json"
+    },
+    {
+      "id": "R5.labels",
+      "rubric_row": "R5",
+      "status": "pass",
+      "points": 1.0,
+      "max_points": 1,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/pii.json"
+    },
+    {
+      "id": "R5.pdp",
+      "rubric_row": "R5",
+      "status": "pass",
+      "points": 4.0,
+      "max_points": 4,
+      "measured": {
+        "pass": 2,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 2
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/audit.jsonl"
+    },
+    {
+      "id": "R5.region",
+      "rubric_row": "R5",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/access.json"
+    },
+    {
+      "id": "R5.mask",
+      "rubric_row": "R5",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/access.json"
+    },
+    {
+      "id": "R5.pep",
+      "rubric_row": "R5",
+      "status": "pass",
+      "points": 1.0,
+      "max_points": 1,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/audit.jsonl"
+    },
+    {
+      "id": "R5.audit",
+      "rubric_row": "R5",
+      "status": "pass",
+      "points": 2.0,
+      "max_points": 2,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/audit.jsonl"
+    },
+    {
+      "id": "R6.reproduce",
+      "rubric_row": "R6",
+      "status": "pass",
+      "points": 3.0,
+      "max_points": 3,
+      "measured": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "expected": {
+        "pass": 1
+      },
+      "reason": "Các phép kiểm đạt",
+      "evidence": "results/integration.json"
+    }
+  ],
+  "rule_violations": [],
+  "d_points": 85.0,
+  "d_max": 85
+}

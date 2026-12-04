@@ -1,0 +1,66 @@
+{
+  "actions": [
+    {
+      "asset_id": "customers",
+      "action": "delete",
+      "reason_code": "ERASURE_REQUEST",
+      "effective_date": "2026-12-15T00:00:00Z",
+      "owner": "orders_owner"
+    },
+    {
+      "asset_id": "agent_cache",
+      "action": "delete",
+      "reason_code": "ERASURE_REQUEST",
+      "effective_date": "2026-12-15T00:00:00Z",
+      "owner": "orders_agent"
+    },
+    {
+      "asset_id": "legal_archive",
+      "action": "retain_legal_hold",
+      "reason_code": "LEGAL_HOLD_ACTIVE",
+      "effective_date": "2026-12-15T00:00:00Z",
+      "owner": "orders_steward"
+    },
+    {
+      "asset_id": "export_backup",
+      "action": "escalate",
+      "reason_code": "OWNER_MISSING",
+      "effective_date": "2026-12-15T00:00:00Z",
+      "owner": null
+    }
+  ],
+  "audit": [
+    {
+      "asset_id": "customers",
+      "action": "delete",
+      "reason_code": "ERASURE_REQUEST",
+      "effective_date": "2026-12-15T00:00:00Z",
+      "owner": "orders_owner",
+      "event": "ERASURE_DECISION"
+    },
+    {
+      "asset_id": "agent_cache",
+      "action": "delete",
+      "reason_code": "ERASURE_REQUEST",
+      "effective_date": "2026-12-15T00:00:00Z",
+      "owner": "orders_agent",
+      "event": "ERASURE_DECISION"
+    },
+    {
+      "asset_id": "legal_archive",
+      "action": "retain_legal_hold",
+      "reason_code": "LEGAL_HOLD_ACTIVE",
+      "effective_date": "2026-12-15T00:00:00Z",
+      "owner": "orders_steward",
+      "event": "ERASURE_DECISION"
+    },
+    {
+      "asset_id": "export_backup",
+      "action": "escalate",
+      "reason_code": "OWNER_MISSING",
+      "effective_date": "2026-12-15T00:00:00Z",
+      "owner": null,
+      "event": "ERASURE_DECISION"
+    }
+  ]
+}

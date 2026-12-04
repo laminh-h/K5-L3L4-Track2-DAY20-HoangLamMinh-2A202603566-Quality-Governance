@@ -1,0 +1,8 @@
+flowchart LR
+  n1["bronze.order_events/after.status"]
+  n2["silver.orders/status"]
+  n3["serving.orders_agent/order_status"]
+  n4["source.orders/status"]
+  n1 --> n2
+  n2 --> n3
+  n4 --> n1
